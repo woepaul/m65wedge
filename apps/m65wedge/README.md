@@ -11,7 +11,7 @@ DIR U13
 DSAVE "MYGAME",U13
 ```
 
-**The short way:** everything is in one folder, `/MEGA65/BIN`: `M65WEDGE.PRG`, its `U13PATH.TXT` and the programs for `!NAME`. With `USE13.PRG` in the card's root, `RUN "USE13.PRG",U12` after a reset
+**The short way:** everything is in one folder, `/MEGA65/BIN`: `M65WEDGE.PRG`, its `U13PATH.TXT` and the programs for `!name`. With `USE13.PRG` in the card's root, `RUN "USE13.PRG",U12` after a reset
 installs it and makes 13 the default unit (`SET DEF 13`); both units are at the card's root then. It is a BASIC program (`use13.bas`): change the folder there if yours is another one.
 
 **With F14 (Shift-F13):** `mega65.d81` (made by `build.sh`) in the card's root, with `USE13.PRG`. HYPPO attaches the image with this name after a reset, BASIC starts its `AUTOBOOT.C65` (`autoboot.bas`), which takes the
@@ -34,23 +34,23 @@ Needs ROM 920404 or later (the installer checks) and a FAT32 card. Unit 12 stays
 
 ### Programs from everywhere: `U13PATH.TXT`
 
-**`!NAME ARGUMENTS`** starts a program from unit 13: `!TREE -L 1 /` is short for `RUN "TREE",U13:REM -L 1 /`. Only for lines that you type, as the first character. It can't disturb anything: to BASIC
-alone, a line that begins with `!` is a syntax error. In an argument, `"` keeps spaces, and `'` keeps everything up to the next `'`: `!JQ '.games[] | select(.year < 1985)' GAMES.JSON`.
+**`!name arguments`** starts a program from unit 13: `!tree -l 1 /` is short for `run "tree",u13:rem -l 1 /`. Only for lines that you type, as the first character. It can't disturb anything: to BASIC
+alone, a line that begins with `!` is a syntax error. In an argument, `"` keeps spaces, and `'` keeps everything up to the next `'`: `!jq '.games[] | select(.year < 1985)' games.json`.
 
-**`!CD FOLDER`** changes the folder (the program `!PWD` shows it): `!CD /GAMES/NEW`, `!CD ..`, and `!CD` alone for the card's root. It becomes BASIC's `CHDIR`, and `SET DEF` where a unit is named: after `!CD 8:`, drive 8 is where
-files are, after `!CD /` the card again. `8:` alone leaves that drive's folder as it is, `!CD 8:/` goes to its root, `!CD 8:SUB` to a folder there (D81, 1581). It has to be the first thing in the line. `!CD --HELP` shows all this. TAB offers the folders. **`!LS`** (`rust/ls`, in `/MEGA65/BIN`) shows a folder or a drive as on Linux: `!LS -L 8:`.
+**`!cd folder`** changes the folder (the program `!pwd` shows it): `!cd /labs/native`, `!cd ..`, and `!cd` alone for the card's root. It becomes BASIC's `CHDIR`, and `SET DEF` where a unit is named: after `!cd 8:`, drive 8 is where
+files are, after `!cd /` the card again. `8:` alone leaves that drive's folder as it is, `!cd 8:/` goes to its root, `!cd 8:sub` to a folder there (D81, 1581). It has to be the first thing in the line. `!cd --help` shows all this. TAB offers the folders. **`!ls`** (`rust/ls`, in `/MEGA65/BIN`) shows a folder or a drive as on Linux: `!ls -l 8:`.
 
-**TAB completes names** while you type a line: programs behind `!` (`!TR` and TAB is `!TREE `), files and folders behind a program's name (with `SET DEF 13`, or behind `13:`, as `SET DEF` says where files are), and with `SET DEF 13` also behind an open quote (`CHDIR "NA` and
+**TAB completes names** while you type a line: programs behind `!` (`!tr` and TAB is `!tree `), files and folders behind a program's name (with `SET DEF 13`, or behind `13:`, as `SET DEF` says where files are), and with `SET DEF 13` also behind an open quote (`CHDIR "NA` and
 TAB is `CHDIR "NATIVE/`). Behind `RUN`, `LOAD`, `DLOAD`, `DSAVE` and `DVERIFY` these are programs (and folders), behind `CHDIR` folders, behind `MOUNT` disk images, else all files. It adds what all names that fit have in common; if there is nothing to add, it lists them and types your line again. Everywhere else TAB is the TAB it was, and in programs, too.
 
-**TAB knows a program's arguments**, if its file says them: `!CPU --M` and TAB is `!CPU --MEASURE `, and TAB behind `!CPU ` shows all of them. A program says them with one line,
+**TAB knows a program's arguments**, if its file says them: `!cpu --m` and TAB is `!cpu --measure `, and TAB behind `!cpu ` shows all of them. A program says them with one line,
 `MEGA65_USAGE("--all --help *")` in C (`mega65/info.h`) or `mega65::usage!("--all --help *");` in Rust; `*` stands for file names, and without it TAB offers none. The driver only reads the
 first 512 bytes of the file for that and doesn't start the program. Programs without it: file names, as before.
 
-**ALT and cursor up** bring back the lines you typed before, one after the other, also those that started programs; ALT and cursor down go forward again, at the end to an empty line. **Type the beginning first**, and you get only the lines that start like that: `!FIND *` and ALT and cursor up is the last search with a `*`. (What counts is what is left of the cursor.) RETURN runs the line, or you change it first.
+**ALT and cursor up** bring back the lines you typed before, one after the other, also those that started programs; ALT and cursor down go forward again, at the end to an empty line. **Type the beginning first**, and you get only the lines that start like that: `!find *` and ALT and cursor up is the last search with a `*`. (What counts is what is left of the cursor.) RETURN runs the line, or you change it first.
 The last 1000 characters are kept until a reset. Lines with a number aren't: they are in your program.
 
-**`!HISTORY`** (`rust/history`) shows these lines, the oldest first. **`!HISTORY --SAVE`** keeps them: in `/MEGA65/CFG/HISTORY.TXT` (`CFG` beside the program's folder; if there is none, in its own folder). m65wedge
+**`!history`** (`rust/history`) shows these lines, the oldest first. **`!history --save`** keeps them: in `/MEGA65/CFG/HISTORY.TXT` (`CFG` beside the program's folder; if there is none, in its own folder). m65wedge
 loads that file whenever it is started. It is a text file with a line for each, the newest first; delete it to begin with an empty history. Nothing is saved by itself.
 
 As `PATH` on Linux: a text file `U13PATH.TXT` beside `M65WEDGE.PRG` names the folders where programs are looked for if they aren't in the current one. With `SET DEF 13` tools feel like commands of BASIC:
@@ -62,7 +62,7 @@ As `PATH` on Linux: a text file `U13PATH.TXT` beside `M65WEDGE.PRG` names the fo
 ```
 ```basic
 CHDIR "2SID"
-!TREE
+!tree
 ```
 
 - It is read **once, when the driver is loaded** (its first 512 bytes); the installer shows the folders (`PRG lookup: /MEGA65/BIN:/MY/TOOLS`). With this file, units 12 and 13 begin at the card's root, without it in the folder where the driver was started. After a change: reset, and load the driver again.
@@ -121,24 +121,27 @@ The internal drives, disk images and printers stay with the ROM.
 
 ## How fast it is
 
-Measured on a MEGA65 R6 with ROM 920423 on 2026-12-26, in a folder of about 60 files, with the PC's clock. **BASIC's `TI` can't measure unit 12**: it stands still while the ROM reads
-the card, and shows 47 ms for a load that takes 216.
+Measured with version 0.3 on a MEGA65 R6 with ROM 920423 on 2027-01-01, by the PC's clock. **BASIC's `TI` can't measure unit 12**: it stands still while the ROM reads the card.
 
-| The SD card | unit 12 (ROM) | unit 13 |
+| | unit 12 (ROM) | unit 13 (m65wedge) |
 |---|---|---|
-| `RUN`, 1 KB | 48 ms | **14 ms** |
-| `RUN`, 8 KB | 74 ms | **28 ms** |
-| `RUN`, 50 KB | 203 to 343 ms | **107 ms** |
-| `DIR`, about 60 files | 203 ms | **116 ms** |
-| `TYPE`, 8 KB (mostly the screen) | 467 ms | 500 ms |
-| `RUN "LUA.PRG"` (Turbo Lua, 935 KB) | 6.9 s | **2.7 s** |
-| `BLOAD`, 60 KB | not possible | 72 ms (830 KB/s) |
-| `BSAVE`, 60 KB, replacing a file | not possible | 316 to 334 ms (190 KB/s) |
-| 200 lines, 4 KB, with `PRINT#` | not possible | 139 ms |
-| the same with `INPUT#` | not possible | 85 ms |
+| `RUN`, 1 KB, the first file in its folder | 9 ms | **7 ms** |
+| `RUN`, 1 KB, behind 60 other files | 73 ms | **17 ms** |
+| `RUN`, 8 KB | 38 ms | **22 ms** |
+| `RUN`, 50 KB | 170 ms | **105 ms** |
+| `DIR`, 66 files | 200 ms | **154 ms** |
+| `TYPE`, 8 KB (mostly the screen) | **471 ms** | 500 ms |
+| read: `BLOAD`, 60 KB | not possible | 76 ms, **810 KB/s** |
+| write: `BSAVE`, 60 KB, replacing a file | not possible | 348 ms, **177 KB/s** |
+| read 200 lines, 4 KB, with `INPUT#` | not possible | 89 ms |
+| write 200 lines, 4 KB, with `PRINT#` | not possible | 154 ms |
+
+Unit 12 searches the folder from its start, and that takes longer for each file in front of the one it looks for.
 
 Loading is close to what the SD controller can do: it needs 0.45 ms for each sector of 512 bytes, our code adds 12 %. In `RUN`, about half of the time for a large program is BASIC, which links its lines
 again. Saving is slower, as every sector is read back and compared.
+
+The external drive was measured on 2026-12-26:
 
 | 1571 with JiffyDOS, 8 KB | ROM | m65wedge |
 |---|---|---|
