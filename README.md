@@ -19,7 +19,7 @@ dsave "mygame",u13
 - **Drives with JiffyDOS** on the serial bus load about twice as fast as with the ROM. Drives without it work, too.
 - It takes no BASIC memory. A reset or `GO64` removes it.
 
-All of it is described in the [manual](apps/m65wedge/README.md).
+All of it is described in the [manual](apps/m65wedge/README.md). How the wedge works with the ROM, and what it depends on there, is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Installing
 

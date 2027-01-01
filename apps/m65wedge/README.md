@@ -171,6 +171,10 @@ Only the 1571 was tested; a 1541, a 1581 or an SD2IEC should work, but we have n
 - A reset or `GO64` removes it; C64 mode never uses it.
 - `DIR` can show at most 65535 blocks free.
 
+## How it works
+
+The vectors and variables of the ROM that it uses, and its memory: [ARCHITECTURE.md](../../ARCHITECTURE.md).
+
 ## Licence
 
 GPL-3.0: [LICENSE](../../LICENSE). The disk code in `sdk/` is under the Apache License 2.0 with the LLVM exception.
