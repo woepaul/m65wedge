@@ -1,0 +1,16 @@
+Additional permission under section 7 of the GNU General Public License,
+version 3, for m65wedge and its commands
+Copyright (C) 2026-2027 Paul David Wögerer
+
+These programs are compiled with the toolchain mos32-mega65 and contain parts
+of its libraries: start code, C library, Rust's standard library, and the
+functions for the MEGA65 (the "Toolchain Libraries").
+
+If you convey these programs, or works based on them, in object code form, the
+Corresponding Source doesn't have to include the source of the toolchain or of
+the Toolchain Libraries, nor the toolchain itself. You may also combine these
+programs with the Toolchain Libraries, and convey the result under the terms
+of your choice for those libraries' parts, as their own licences allow.
+
+If you change these programs, you may extend this permission to your version,
+but you don't have to. If you don't want to, delete this text from it.

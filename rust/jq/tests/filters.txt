@@ -1,0 +1,244 @@
+# JSON, a TAB, a filter
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[].name
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[0]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[-1].name
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[5]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[1:]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[:-1]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[0:2][].year
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[0]["name"]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	."games"[0]."name"
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.["games"][1]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.count, .ok
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[] | select(.year == 1984) | .name
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[] | select(.year > 1984 and .price == null)
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[] | select(.tags | length > 0) | .tags[]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | map(.name)
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | map({name, y: .year})
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | sort_by(.name) | map(.name)
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | sort_by(.year, .name) | map(.name)
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | group_by(.year) | map({year: .[0].year, names: map(.name)})
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | unique_by(.year) | length
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | min_by(.price), max_by(.price)
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | max_by(.year), min_by(.year)
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | map(.year) | add
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | map(.price // 0) | add
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	[.games[].tags[]] | join("-")
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[] | "\(.name) (\(.year))"
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	{(.games[].name): 1}
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	{a: .count, "b c": .ok, "x\(.count)": 1}
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	{a: (1,2), b: (3,4)}
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.nothing
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.nothing.more
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.count.more
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.count.more?
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	[.games[] | .count?]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	[..] | length
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	[.. | numbers]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	[.. | strings]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	keys
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	keys_unsorted
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	to_entries | map(.key)
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	with_entries(select(.key != "games"))
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	map_values(type)
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	map_values(empty)
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	has("games"), has("x")
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	length
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | length
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	[.games[] | if .year < 1985 then "old" elif .year < 1988 then "newer" else "new" end]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	[.games[] | if .price then .price end]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	if . then 1 else 2 end
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | any(.year == 1987), all(.year > 1980)
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | first, last | .name
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	first(.games[].name), last(.games[].name)
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	[limit(2; .games[].name)]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | contains([{"name":"Eli"}])
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[0] | contains({"tags":["spa"]})
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	. * {"count": 4, "games": 0} | .count
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[0] * {"tags": {"a": 1}} | .tags
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | reverse | .[0].name
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[0] | tojson
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[0] | tojson | fromjson
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	try error("x")
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	error("x")
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	(.games[] | .name | error)?
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | map(.tags) | flatten
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | .[0] + {"z": 1}
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games - [.[0]]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[0].name[1:3]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[0].name | length, ascii_upcase, ascii_downcase
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | tostring | length
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.count | tostring, tojson
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.count == 3 or error("no")
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.ok and false, .ok or false
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.ok | not
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.count |tostring|tonumber
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	[.games[].price | numbers]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	[.games[].price | values]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[1:2] == [.games[1]]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games.name
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[] .name
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games | .[] | .year % 10
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	..
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.[]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.[] | type
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.games[0:1][0].tags[1]
+{"games":[{"name":"Elite","year":1984,"tags":["space","trade"],"price":9.5},{"name":"Sid","year":1987,"tags":[],"price":null},{"name":"Asm","year":1984,"tags":["code"],"price":20}],"count":3,"ok":true}	.["count"] * 2 + 1
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	sort
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	unique
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	map(type)
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	min, max
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	group_by(type) | length
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.[0,2]
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.[1.7]
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.[2:4]
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.[-3:]
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.[:3] | add
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	add
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	length
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	reverse
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	map(tostring)
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	map(tojson)
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.[] | numbers
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.[] | scalars
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.[] | arrays, objects, booleans, nulls, strings
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	map(. == 1)
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	map(select(.))
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	map(. // "none")
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	any, all
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	to_entries | .[0]
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	to_entries | from_entries
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	map(length?)
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	map(not)
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	contains([1])
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	contains(["a"])
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	. - [3]
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	. + [1]
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.[7] + {"c":3}
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.[7] | keys, length, to_entries
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	flatten
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	has(0), has(20), has(-1)
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	map(.a?)
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	.[1] < .[2], .[5] < .[6], .[6] < .[7], .[4] < .[8]
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	[.[] | . > 1]
+[3,1,2,3,null,"a",[1],{"b":2,"a":1},true,false,1.5]	recurse
+[5,-2,7.25,0,1e3]	.
+[5,-2,7.25,0,1e3]	add
+[5,-2,7.25,0,1e3]	map(. / 2)
+[5,-2,7.25,0,1e3]	map(. * 3)
+[5,-2,7.25,0,1e3]	map(. % 3)
+[5,-2,7.25,0,1e3]	map(floor)
+[5,-2,7.25,0,1e3]	map(round)
+[5,-2,7.25,0,1e3]	map(-.)
+[5,-2,7.25,0,1e3]	map(abs)
+[5,-2,7.25,0,1e3]	map(. + 0.1)
+[5,-2,7.25,0,1e3]	map(. - 0.25)
+[5,-2,7.25,0,1e3]	sort
+[5,-2,7.25,0,1e3]	map(tostring)
+[5,-2,7.25,0,1e3]	.[0] / 0
+[5,-2,7.25,0,1e3]	.[0] % 0
+[5,-2,7.25,0,1e3]	map(sqrt?)
+[5,-2,7.25,0,1e3]	[range(5)]
+[5,-2,7.25,0,1e3]	[range(2; 5)]
+[5,-2,7.25,0,1e3]	[range(0)]
+[5,-2,7.25,0,1e3]	[range(.[0]; .[2])]
+[5,-2,7.25,0,1e3]	1 + 2 * 3 - 4 / 2
+[5,-2,7.25,0,1e3]	(1 + 2) * 3
+[5,-2,7.25,0,1e3]	10 / 4, 9 / 3, 7 % 3, -7 % 3, 5.9 % 3
+[5,-2,7.25,0,1e3]	-1, -(2), - .[0]
+[5,-2,7.25,0,1e3]	1e3, 1.0, 0.1, 1.50, 1e-7, 1e17, 1e18, 123456789012, 3.0e2
+[5,-2,7.25,0,1e3]	9007199254740993
+[5,-2,7.25,0,1e3]	1 / 3, 2 / 3, 1e10 / 3
+[5,-2,7.25,0,1e3]	0.1 + 0.2
+[5,-2,7.25,0,1e3]	100000 * 100000, 1000000000 * 1000000000 * 10
+[5,-2,7.25,0,1e3]	[.[] | tojson]
+[5,-2,7.25,0,1e3]	. == [5,-2,7.25,0,1000]
+[5,-2,7.25,0,1e3]	limit(3; .[])
+[5,-2,7.25,0,1e3]	[limit(0; .[])]
+[5,-2,7.25,0,1e3]	first(empty)
+[5,-2,7.25,0,1e3]	first
+[5,-2,7.25,0,1e3]	[1,2,3] | .[1:] + .[:1]
+[5,-2,7.25,0,1e3]	[] | first, last, add, min, max
+[5,-2,7.25,0,1e3]	{} | add, length, keys
+[5,-2,7.25,0,1e3]	null | length, add?
+[5,-2,7.25,0,1e3]	[1,[2,[3]]] | flatten
+[5,-2,7.25,0,1e3]	[3,1,2] | sort_by(-.)
+[5,-2,7.25,0,1e3]	"abc" * 3, "ab" * 0
+[5,-2,7.25,0,1e3]	"a,b,c" / ","
+[5,-2,7.25,0,1e3]	[1,2] | join(",")
+[5,-2,7.25,0,1e3]	["a",null,1,true] | join("/")
+[5,-2,7.25,0,1e3]	{"a":1} == {"a":1.0}
+[5,-2,7.25,0,1e3]	[{"a":2},{"a":1}] | sort
+[5,-2,7.25,0,1e3]	[{"b":1},{"a":1}] | sort | map(keys)
+[5,-2,7.25,0,1e3]	null + 1, 1 + null, null + null
+[5,-2,7.25,0,1e3]	{} + null
+[5,-2,7.25,0,1e3]	"x" + 1
+[5,-2,7.25,0,1e3]	1 - "x"
+[5,-2,7.25,0,1e3]	{} - {}
+[5,-2,7.25,0,1e3]	[] | .[0], .[-1]
+[5,-2,7.25,0,1e3]	if empty then 1 else 2 end
+[5,-2,7.25,0,1e3]	if null then 1 end
+[5,-2,7.25,0,1e3]	[true, false | if . then 1 else 2 end]
+[5,-2,7.25,0,1e3]	(1,2) + (10,20)
+[5,-2,7.25,0,1e3]	[(1,2) < (2,1)]
+[5,-2,7.25,0,1e3]	"\u00e4\t\"\\\/"
+[5,-2,7.25,0,1e3]	.[
+[5,-2,7.25,0,1e3]	.a.
+[5,-2,7.25,0,1e3]	}
+[5,-2,7.25,0,1e3]	1 +
+[5,-2,7.25,0,1e3]	{a
+[5,-2,7.25,0,1e3]	{"a" 1}
+[5,-2,7.25,0,1e3]	(1
+[5,-2,7.25,0,1e3]	if 1 then 2
+[5,-2,7.25,0,1e3]	nosuch
+[5,-2,7.25,0,1e3]	map
+[5,-2,7.25,0,1e3]	length(1)
+[5,-2,7.25,0,1e3]	"abc
+[5,-2,7.25,0,1e3]	.. | numbers
+[5,-2,7.25,0,1e3]	...
+[5,-2,7.25,0,1e3]	.a..b
+[5,-2,7.25,0,1e3]	. .a
+[5,-2,7.25,0,1e3]	|
+[5,-2,7.25,0,1e3]	,
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	.
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	length
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	.[2:5]
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	split("")
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	split(" ")
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	split(", ")
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	ascii_upcase
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	ascii_downcase
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	startswith("Gr"), endswith("x")
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	startswith(1)
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	ltrimstr("Gr"), rtrimstr("x")
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	tojson
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	"<\(.)>"
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	contains("C64"), contains("c64")
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	tonumber
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	.[0]?
+"Grüße, C64\n\u0001 \ud83d\ude00 \u007f"	.a?
+{"a":1,"b":2,"a":3,"c":{"z":[],"y":{}},"d":-0,"e":0.0,"f":1.0,"g":100000000000000000000,"h":1e2,"i":12.30,"j":-9223372036854775808,"k":1.5e300}	.
+{"a":1,"b":2,"a":3,"c":{"z":[],"y":{}},"d":-0,"e":0.0,"f":1.0,"g":100000000000000000000,"h":1e2,"i":12.30,"j":-9223372036854775808,"k":1.5e300}	keys
+{"a":1,"b":2,"a":3,"c":{"z":[],"y":{}},"d":-0,"e":0.0,"f":1.0,"g":100000000000000000000,"h":1e2,"i":12.30,"j":-9223372036854775808,"k":1.5e300}	.c
+{"a":1,"b":2,"a":3,"c":{"z":[],"y":{}},"d":-0,"e":0.0,"f":1.0,"g":100000000000000000000,"h":1e2,"i":12.30,"j":-9223372036854775808,"k":1.5e300}	.a
+{"a":1,"b":2,"a":3,"c":{"z":[],"y":{}},"d":-0,"e":0.0,"f":1.0,"g":100000000000000000000,"h":1e2,"i":12.30,"j":-9223372036854775808,"k":1.5e300}	add?
+{"a":1,"b":2,"a":3,"c":{"z":[],"y":{}},"d":-0,"e":0.0,"f":1.0,"g":100000000000000000000,"h":1e2,"i":12.30,"j":-9223372036854775808,"k":1.5e300}	tostring
+{"a":1,"b":2,"a":3,"c":{"z":[],"y":{}},"d":-0,"e":0.0,"f":1.0,"g":100000000000000000000,"h":1e2,"i":12.30,"j":-9223372036854775808,"k":1.5e300}	[.[] | numbers] | sort
+{"a":1,"b":2,"a":3,"c":{"z":[],"y":{}},"d":-0,"e":0.0,"f":1.0,"g":100000000000000000000,"h":1e2,"i":12.30,"j":-9223372036854775808,"k":1.5e300}	.i, .f, .h
+{"a":1,"b":2,"a":3,"c":{"z":[],"y":{}},"d":-0,"e":0.0,"f":1.0,"g":100000000000000000000,"h":1e2,"i":12.30,"j":-9223372036854775808,"k":1.5e300}	.j | -. 
+{"a":1,"b":2,"a":3,"c":{"z":[],"y":{}},"d":-0,"e":0.0,"f":1.0,"g":100000000000000000000,"h":1e2,"i":12.30,"j":-9223372036854775808,"k":1.5e300}	to_entries[0]
+"12"  "x" 3 null [1]	.
+"12"  "x" 3 null [1]	tonumber?
+"12"  "x" 3 null [1]	tostring
+"12"  "x" 3 null [1]	type
+[1,2	.
+{"a" 1}	.
+	.
+[1,]	.
+nul	.
+[{"key":"a","value":1},{"name":"b","value":null},{"k":true,"v":2},{"key":null}]	from_entries
+["1","1.5","1e3","0x10","","-3","abc","+1",".5","5."]	map(tonumber? // "no")
+["1","1.5","1e3","0x10","","-3","abc","+1",".5","5."]	sort

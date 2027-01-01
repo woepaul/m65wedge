@@ -1,0 +1,16 @@
+[package]
+name = "tools"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Commands for BASIC's prompt, as on Linux and as the m65.* tools: cp, mv, rm, mkdir, cat, find, df, mount, iec, flash, boot"
+
+[target.'cfg(target_os = "mega65")'.dependencies]
+mega65 = { path = "../mega65" }
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(target_os, values(\"mega65\"))", "cfg(mos32_sim)"] }

@@ -1,0 +1,13 @@
+[package]
+name = "mega65"
+version = "0.2.0"
+edition = "2024"
+license = "Apache-2.0 WITH LLVM-exception"
+description = "The MEGA65 for Rust programs: screen, keys, mouse, sprites, graphics"
+
+[features]
+# For programs without std: heap, print!, panic, main!
+runtime = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("mega65"))'] }

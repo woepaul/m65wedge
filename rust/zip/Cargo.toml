@@ -1,0 +1,23 @@
+[package]
+name = "zip"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "zip and unzip for BASIC's prompt: archives with stored and deflated files"
+
+[lib]
+name = "archive"
+
+[dependencies]
+tools = { path = "../tools" }
+
+[target.'cfg(target_os = "mega65")'.dependencies]
+mega65 = { path = "../mega65" }
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+debug = "line-tables-only" # for zip.prof (rust/samples.sh); not in the program
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(target_os, values(\"mega65\"))", "cfg(mos32_sim)"] }

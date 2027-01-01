@@ -1,0 +1,12 @@
+[package]
+name = "life"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0 WITH LLVM-exception"
+
+[dependencies]
+mega65 = { path = "../mega65" }
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
