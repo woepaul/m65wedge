@@ -12,7 +12,7 @@ dsave "mygame",u13
 !boot 2
 ```
 
-- **Unit 13 is the SD card, for reading and writing**, with what a real drive can do: `DSAVE`, `DOPEN`, `PRINT#`, `COPY`, `RENAME`, `SCRATCH`, folders, long names. The ROM's own unit 12 can only load programs and show directories. Loading is faster, too ([numbers below](#how-fast-it-is)).
+- **Unit 13 is the SD card, for [fast](#how-fast-it-is) reading and writing**, with what a real drive can do: `DSAVE`, `DOPEN`, `PRINT#`, `COPY`, `RENAME`, `SCRATCH`, folders, long names. The ROM's own unit 12 can only load programs and show directories.
 - **Programs with arguments:** `!name arguments` starts a PRG file from wherever you are ([more below](#programs-with-arguments)).
 - **TAB** completes names and arguments, **ALT + cursor up** brings back the lines typed before.
 - **Start another core** without the menu at power-on: `!boot 2` starts the one in slot 2, `!boot` says which one is running, `!flash` lists them all.
