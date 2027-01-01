@@ -125,14 +125,15 @@ Measured with version 0.3 on a MEGA65 R6 with ROM 920423 on 2027-01-01, by the P
 
 | | unit 12 (ROM) | unit 13 (m65wedge) |
 |---|---|---|
+| **read** 50 KB (`RUN`, a tiny program with data behind it) | 118 ms, 435 KB/s | 55 ms, **927 KB/s** |
+| **write** 60 KB (`BSAVE`, replacing a file) | not possible | 348 ms, **177 KB/s** |
 | `RUN`, 1 KB, the first file in its folder | 9 ms | **7 ms** |
 | `RUN`, 1 KB, behind 60 other files | 73 ms | **17 ms** |
 | `RUN`, 8 KB | 38 ms | **22 ms** |
-| `RUN`, 50 KB | 170 ms | **105 ms** |
+| `RUN`, 50 KB, all of it BASIC lines | 170 ms | **105 ms** |
 | `DIR`, 66 files | 200 ms | **154 ms** |
 | `TYPE`, 8 KB (mostly the screen) | **471 ms** | 500 ms |
-| read: `BLOAD`, 60 KB | not possible | 76 ms, **810 KB/s** |
-| write: `BSAVE`, 60 KB, replacing a file | not possible | 348 ms, **177 KB/s** |
+| `BLOAD`, 60 KB | not possible | 76 ms |
 | read 200 lines, 4 KB, with `INPUT#` | not possible | 89 ms |
 | write 200 lines, 4 KB, with `PRINT#` | not possible | 154 ms |
 
