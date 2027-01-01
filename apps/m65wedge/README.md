@@ -133,9 +133,9 @@ Measured with version 0.3 on a MEGA65 R6 with ROM 920423 on 2027-01-01, by the P
 | `RUN`, 50 KB, all of it BASIC lines | 170 ms | **105 ms** |
 | `DIR`, 66 files | 200 ms | **154 ms** |
 | `TYPE`, 8 KB (mostly the screen) | **471 ms** | 500 ms |
-| `BLOAD`, 60 KB | not possible | 76 ms |
-| read 200 lines, 4 KB, with `INPUT#` | not possible | 89 ms |
-| write 200 lines, 4 KB, with `PRINT#` | not possible | 154 ms |
+| `BLOAD`, 60 KB | not possible | **76 ms** |
+| read 200 lines, 4 KB, with `INPUT#` | not possible | **89 ms** |
+| write 200 lines, 4 KB, with `PRINT#` | not possible | **154 ms** |
 
 Unit 12 searches the folder from its start, and that takes longer for each file in front of the one it looks for.
 
