@@ -3,7 +3,7 @@
 **The MEGA65's SD card as disk drive number 13, for BASIC 65.** The ROM can load programs from the card (unit 12), but not save, open files or delete anything there. With
 m65wedge the card behaves like a real drive: load, save, files, `COPY`, `RENAME`, `SCRATCH` and so on work with `U13`, folders included.
 
-It also takes over the drives on the serial (IEC) bus, 1541, 1571 and so on, and loads from them about twice as fast as the ROM. Nothing to type differently there.
+It also takes over the drives on the serial (IEC) bus, 1541, 1571 and so on. Those with JiffyDOS load about twice as fast as with the ROM. Nothing to type differently there.
 
 ```basic
 RUN "M65WEDGE.PRG",U12       : REM once; it stays until a reset or GO64
@@ -115,7 +115,7 @@ It starts in the folder where the ROM's unit 12 is when you install it (with a H
 ### Drives on the serial bus (units 8 to 30)
 
 With the core's IEC controller (cores since 0.97), `LOAD`, `SAVE`, `VERIFY`, `OPEN`, `GET#`, `INPUT#`, `PRINT#`, `CLOSE`, `DIR`, `RECORD` and `DS$` go through our own code instead of the
-ROM's. Block commands and relative files work, too. Only `COPY` between two units uses the ROM's bus routines for them. It uses the fastest protocol that the drive has: JiffyDOS, the fast mode of a 1571, or the plain one. RUN/STOP ends a transfer that got stuck.
+ROM's. Block commands and relative files work, too. Only `COPY` between two units uses the ROM's bus routines for them. It uses JiffyDOS if the drive has it, else the plain protocol. RUN/STOP ends a transfer that got stuck.
 
 The internal drives, disk images and printers stay with the ROM.
 
@@ -141,14 +141,12 @@ Unit 12 searches the folder from its start, and that takes longer for each file 
 Loading is close to what the SD controller can do: it needs 0.45 ms for each sector of 512 bytes, our code adds 12 %. In `RUN`, about half of the time for a large program is BASIC, which links its lines
 again. Saving is slower, as every sector is read back and compared.
 
-The external drive was measured on 2026-12-26:
+The external drive, a 1571 with JiffyDOS in its 1541 mode, was measured on 2026-12-26, with our own build of the core:
 
-| 1571 with JiffyDOS, 8 KB | ROM | m65wedge |
+| 8 KB | ROM | m65wedge |
 |---|---|---|
-| load, 1541 mode | 22.8 s | **9.8 s** |
-| save, 1541 mode | 34.7 s | **20.9 s** |
-| save, 1571 mode | 36.9 s | 31.1 s |
-| a mix of sequential files, block commands and `DIR` | 59 s | **44 s** |
+| load | 22.8 s | **9.8 s** |
+| save | 34.7 s | **20.9 s** |
 | relative files | 42 s | 42 s |
 
 Only the 1571 was tested; a 1541, a 1581 or an SD2IEC should work, but we have none.

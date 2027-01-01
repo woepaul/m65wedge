@@ -16,7 +16,7 @@ dsave "mygame",u13
 - **Programs with arguments:** `!name arguments` starts a PRG file from wherever you are ([more below](#programs-with-arguments)).
 - **TAB** completes names and arguments, **ALT + cursor up** brings back the lines typed before.
 - **Start another core** without the menu at power-on: `!boot 2` starts the one in slot 2, `!boot` says which one is running, `!flash` lists them all.
-- Faster external drives on the serial bus (1541, 1571 ...).
+- **Drives with JiffyDOS** on the serial bus load about twice as fast as with the ROM. Drives without it work, too.
 - It takes no BASIC memory. A reset or `GO64` removes it.
 
 All of it is described in the [manual](apps/m65wedge/README.md).
